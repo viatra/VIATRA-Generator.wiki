@@ -2,7 +2,6 @@ Welcome to the VIATRA Solver, an efficient graph solver for generating well-form
 
 # About
 
-
 ## [User Guide]( )
 
 ## [Developer Guide]( )
@@ -13,8 +12,8 @@ Welcome to the VIATRA Solver, an efficient graph solver for generating well-form
 * [**Modeling Languages**](https://modeling-languages.com): [A Graph Solver for Automatically Generating Consistent Models](https://modeling-languages.com/a-graph-solver-for-automatically-generating-consistent/)
 * **Hungarian Academy of Sciences**: [Innovation of Hungarian researchers could revolutionise car-industry design technology testing](http://mta.hu/english/innovation-of-hungarian-researchers-could-revolutionise-car-industry-design-technology-testing-108434)
 
-## Selected Papers
-* Varró, D., Semeráth, O., Szárnyas, G., and Horváth, Á., "Towards the Automated Generation of Consistent, Diverse, Scalable and Realistic Graph Models", Graph Transformation, Specifications, and Nets (In Memory of Hartmut Ehrig), 2018.
+## Selected Papers:
+* Varró, D., Semeráth, O., Szárnyas, G., and Horváth, Á., "Towards the Automated Generation of Consistent, Diverse, Scalable and Realistic Graph Models", Graph Transformation, Specifications, and Nets, 2018.
 * Semeráth, O., Nagy, A S., and Varró, D., "A Graph Solver for the Automated Generation of Consistent Domain-Specific Models", 40th International Conference on Software Engineering (ICSE 2018).
 * Semeráth, O., and Varró, D., "Iterative Generation of Diverse Models for Testing Specifications of DSL Tools", 21st International Conference on Fundamental Approaches to Software Engineering (FASE 2018).
 * Semeráth, O., and Varró, D., "Graph Constraint Evaluation over Partial Models by Constraint Rewriting", 10th International Conference on Theory and Practice of Model Transformation (ICMT 2017).
