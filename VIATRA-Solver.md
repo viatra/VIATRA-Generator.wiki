@@ -10,9 +10,9 @@ VIATRA Solver is a framework for automatically generating well-formed instance m
 - The framework features an editor to select the target domain and to configure the generation process. 
 
 
-## [User Guide](/wiki/UserGuide)
+## [User Guide](https://github.com/viatra/VIATRA-Generator/wiki/UserGuide)
 
-## [Developer Guide](/wiki/DeveloperGuide)
+## [Developer Guide](https://github.com/viatra/VIATRA-Generator/wiki/DeveloperGuide)
 
 # Publications
 
