@@ -30,10 +30,10 @@ The integration of the following features into the configuration is under develo
 ### Structure of configuration files
 
 #### Basic Structure
-A  ```ConfigurationScript``` in a ```.vsconfig``` file follows the consists of an import section (```Import```), then declares one or more variables (Declaration, and specifies one or more commands (```Command```):
+A  ```ConfigurationScript``` in a ```.vsconfig``` file follows the consists of an import section (```Import```), then declares one or more variables (```Declaration```), and specifies one or more commands (```Command```):
 
 ```java
-ConfigurationScript:= <Import>* (<Declaration> <Command>)*
+<ConfigurationScript>:= <Import>* (<Declaration> | <Command>)*
 ```
 
 #### Import section
@@ -41,9 +41,9 @@ ConfigurationScript:= <Import>* (<Declaration> <Command>)*
 The import section refers to existing modeling artefacts to be included to the analysis. Currently ECore EPackages (```.ecore```) and VIATRA Query (```.vql```) files can be referred:
 
 ```java
-Import:= <EPackageImport> | <ViatraImport>;
-EPackageImport:= "import" "epackage" <STRING>;
-ViatraImport:= "import" "viatra" <STRING>;
+<Import>:= <EPackageImport> | <ViatraImport>;
+<EPackageImport>:= "import" "epackage" <STRING>;
+<ViatraImport>:= "import" "viatra" <STRING>;
 ```
 Files an be imported in two ways: by their _simbolic name_ (available in **Eclipse plug-in** mode, the referred files needs to be in the classpath), or by a _path_ (**Eclipse plug-in** and **Standalone Java application**).
 For _simbolic names_, an EPackages are referred by its NS URI (```nsURI``` attribute), and Pattern Models by their package name (constructed by their package name and ```"Patterns"```). For example:
@@ -63,7 +63,40 @@ import viatra	"/inputs/FamPatterns.vql"
 
 > In this case, content assist cannot help.
 
-####
+#### Declarations
+
+The configuration language supports the declaration of macros. Currently the following declaration types are supported:
+```java
+<Declaration>:= <FileDeclaration>
+	      | <MetamodelDeclaration>
+	      | <PartialModelDeclaration>
+	      | <GraphPatternDeclaration>
+	      | <ConfigDeclaration>
+	      | <ScopeDeclaration>
+```
+
+In general, a declaration introduces a variable with a name (```ID```) for a value, which can be refer instead of writing the value multiple times:
+```java
+<Declaration>:= "type" ID "=" <Value>
+<Use>:= ID | <Value>
+```
+
+For example, the following declaration introduces a file variable ```LogFile```:
+```java
+file LogFile = "/outputs/log.txt"
+```
+From now on, this file can be referred from any part of the document. In this example, multiple generation tasks are using the same log file as output:
+```java
+generate {
+	log = LogFile
+}
+generate {
+	log = LogFile
+}
+generate {
+	log = LogFile
+}
+```
 
 ## Graphical interface
 ## Command Line Interface
