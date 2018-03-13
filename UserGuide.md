@@ -65,7 +65,13 @@ import viatra	"/inputs/FamPatterns.vql"
 
 #### Declarations
 
-The configuration language supports the declaration of macros. Currently the following declaration types are supported:
+The configuration file identifies elements by names. Valid identifiers are specified as follows:
+```java
+<ID>:= '^'?('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'_'|'0'..'9')*
+<QualifiedID>:= <ID> ('.' <ID>)*
+```
+
+The configuration language supports the declaration of macros for an identifier. Currently the following declaration types are supported:
 ```java
 <Declaration>:= <FileDeclaration>
 	      | <MetamodelDeclaration>
@@ -77,26 +83,51 @@ The configuration language supports the declaration of macros. Currently the fol
 
 In general, a declaration introduces a variable with a name (```ID```) for a value, which can be refer instead of writing the value multiple times:
 ```java
-<Declaration>:= "type" ID "=" <Value>
-<Use>:= ID | <Value>
+<Declaration>:= "type" <ID> "=" <Value>
+<Use>:= <ID> | <Value>
 ```
 
 For example, the following declaration introduces a file variable ```LogFile```:
 ```java
 file LogFile = "/outputs/log.txt"
 ```
-From now on, this file can be referred from any part of the document. In this example, multiple generation tasks are using the same log file as output:
+From now on, file ```"/outputs/log.txt"``` can be referred from any part of the document as ```LogFile```.
+
+#### Metamodels
+
+Relevant elements from _EPackages_ can be collected to a _metamodel specification_, which can be used to configure the generator. A metamodel element is referred as follows:
 ```java
-generate {
-	log = LogFile
-}
-generate {
-	log = LogFile
-}
-generate {
-	log = LogFile
-}
+<MetamodelElement>:= (<QualifiedID> "::")? <ID> ('.' <ID>)?
 ```
+The first (optional) qualified identifier selects the target _EPackage_ by its name. The other one or two identifier select the target metamodel element.
+
+* _EClass_: First ```ID``` is the name of the _EClass_, second is empty.
+* _EReference_: First ```ID``` is the name of the container _EClass_, second is the name of the _EReference_.
+* _EAttribute_: First ```ID``` is the name of the container _EClass_, second is the name of the _EAttribute_.
+* _EEnum_: First ```ID``` is the name of the _EEnum_, second is empty.
+* _EEnumLiteral_: First ```ID``` is the name of the _EEnum_, second is the name of the _EEnumLiteral_.
+
+The selected _EPackage_ needs to be in one of the imported packages. If the _EPackage_ is specified, then the first ```ID``` must be the name of a classifier from the package, otherwise the first ```ID``` needs to be a classifier in any of the imported packages. The second ```ID``` needs to be a name of an _EReference_, _EAttribute_, _EEnumLiteral_ in the classifier specified by the first ```ID```
+
+Alternatively, one can refer to all of the elements in an _EPackage_:
+```java
+<AllPackageElement>:= "package" <QualifiedName> ("excluding" '{' <MetamodelElement> (',' <MetamodelElement>)*'}')?;
+```
+With the ```excluding``` keyword, a list of metamodel elements can be excluded from a package element. Only elements that are in the _EPackage_ can be excluded referred in the ```excluding``` section.
+
+Finally, a metamodel specification consists of a list of ```MetamodelEntry```:
+```java
+<MetamodelSpecification>: '{' (<MetamodelEntry>) (',' <MetamodelEntry>)* '}';
+<MetamodelEntry>: MetamodelElement | AllPackageElement;
+```
+
+An example metamodel specification is illustrated below:
+
+```c
+import epackage	"http://www.inf.mit.bme.hu/viatrasolver/example/fam"
+metamodel SimpleFAM { FunctionalElement, Function, Function.subElements }
+```
+
 
 ## Graphical interface
 ## Command Line Interface
