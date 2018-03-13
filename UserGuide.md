@@ -30,10 +30,10 @@ The integration of the following features into the configuration is under develo
 ### Structure of configuration files
 
 #### Basic Structure
-A  ```ConfigurationScript``` in a ```.vsconfig``` file follows the consists of an import section (```Import```), and defines one or more commands (```Command```):
+A  ```ConfigurationScript``` in a ```.vsconfig``` file follows the consists of an import section (```Import```), then declares one or more variables (Declaration, and specifies one or more commands (```Command```):
 
 ```java
-ConfigurationScript:= <Import>* <Command>*
+ConfigurationScript:= <Import>* (<Declaration> <Command>)*
 ```
 
 #### Import section
@@ -48,10 +48,22 @@ ViatraImport:= "import" "viatra" <STRING>;
 Files an be imported in two ways: by their _simbolic name_ (available in **Eclipse plug-in** mode, the referred files needs to be in the classpath), or by a _path_ (**Eclipse plug-in** and **Standalone Java application**).
 For _simbolic names_, an EPackages are referred by its NS URI (```nsURI``` attribute), and Pattern Models by their package name (constructed by their package name and ```"Patterns"```). For example:
 
-```java
-import epackage "http://www.inf.mit.bme.hu/viatrasolver/example/fam"
-import viatra "hu.bme.mit.inf.dslreasoner.domains.transima.fam.FamPatterns"
+```c
+import epackage	"http://www.inf.mit.bme.hu/viatrasolver/example/fam"
+import viatra	"hu.bme.mit.inf.dslreasoner.domains.transima.fam.FamPatterns"
 ```
+
+> Use content assist to list files on the classpath.
+
+Additionally, files can be referred by their _path_:
+```c
+import epackage	"/inputs/FamMetamodel.ecore"
+import viatra	"/inputs/FamPatterns.vql"
+```
+
+> In this case, content assist cannot help.
+
+####
 
 ## Graphical interface
 ## Command Line Interface
