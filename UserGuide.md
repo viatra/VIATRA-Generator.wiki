@@ -29,6 +29,30 @@ The integration of the following features into the configuration is under develo
 
 ### Structure of configuration files
 
+#### Basic Structure
+A  ```ConfigurationScript``` in a ```.vsconfig``` file follows the consists of an import section (```Import```), and defines one or more commands (```Command```):
+
+```java
+ConfigurationScript:= <Import>* <Command>*
+```
+
+#### Import section
+
+The import section refers to existing modeling artefacts to be included to the analysis. Currently ECore EPackages (```.ecore```) and VIATRA Query (```.vql```) files can be referred:
+
+```java
+Import:= <EPackageImport> | <ViatraImport>;
+EPackageImport:= "import" "epackage" <STRING>;
+ViatraImport:= "import" "viatra" <STRING>;
+```
+Files an be imported in two ways: by their _simbolic name_ (available in **Eclipse plug-in** mode, the referred files needs to be in the classpath), or by a _path_ (**Eclipse plug-in** and **Standalone Java application**).
+For _simbolic names_, an EPackages are referred by its NS URI (```nsURI``` attribute), and Pattern Models by their package name (constructed by their package name and ```"Patterns"```). For example:
+
+```java
+import epackage "http://www.inf.mit.bme.hu/viatrasolver/example/fam"
+import viatra "hu.bme.mit.inf.dslreasoner.domains.transima.fam.FamPatterns"
+```
+
 ## Graphical interface
 ## Command Line Interface
 ## Visualisation options
