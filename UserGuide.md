@@ -118,7 +118,7 @@ With the ```excluding``` keyword, a list of metamodel elements can be excluded f
 Finally, a metamodel specification consists of a list of ```MetamodelEntry```:
 ```java
 <MetamodelSpecification>: '{' (<MetamodelEntry>) (',' <MetamodelEntry>)* '}';
-<MetamodelEntry>: MetamodelElement | AllPackageElement;
+<MetamodelEntry>: <MetamodelElement> | <AllPackageElement>;
 ```
 
 An example metamodel specification is illustrated below:
@@ -128,6 +128,18 @@ import epackage	"http://www.inf.mit.bme.hu/viatrasolver/example/fam"
 metamodel SimpleFAM { FunctionalElement, Function, Function.subElements }
 ```
 
+In summary, a metamodel specification select a list of elements from the imported packages.
+* Each element have to be selected at most once
+* If an _EClass_ is selected, then all supertype _EClasses_ also have to be selected.
+* If an _EReference_ is selected, the source and target _EClasses_ also have to be selected.
+* If an _EAttribute_ is selected, then the source _EClass_ also have to be selected.
+* If an _EEnum_ type _EAttribute_ is selected, then the type also have to be selected.
+* Only _EBoolean_, _EInt_, _EString_, _EDouble_, and _EEnum_ attributes are supported.
+* If a, _EEnumLiteral_ is selected, then the containing _EEnum_ also have to be selected.
+
+#### Constraints
+
+The list of relevant patterns also need can be selected.
 
 ## Graphical interface
 ## Command Line Interface
