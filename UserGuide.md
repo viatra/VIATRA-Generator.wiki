@@ -101,17 +101,17 @@ Relevant elements from _EPackages_ can be collected to a _metamodel specificatio
 ```
 The first (optional) qualified identifier selects the target _EPackage_ by its name. The other one or two identifier select the target metamodel element.
 
-* _EClass_: First ```ID``` is the name of the _EClass_, second is empty.
-* _EReference_: First ```ID``` is the name of the container _EClass_, second is the name of the _EReference_.
-* _EAttribute_: First ```ID``` is the name of the container _EClass_, second is the name of the _EAttribute_.
-* _EEnum_: First ```ID``` is the name of the _EEnum_, second is empty.
-* _EEnumLiteral_: First ```ID``` is the name of the _EEnum_, second is the name of the _EEnumLiteral_.
+* _EClass_: First ```ID``` is the name of the _EClass_, second ```ID``` is empty.
+* _EReference_: First ```ID``` is the name of the container _EClass_, second ```ID``` is the name of the _EReference_.
+* _EAttribute_: First ```ID``` is the name of the container _EClass_, second ```ID``` is the name of the _EAttribute_.
+* _EEnum_: First ```ID``` is the name of the _EEnum_, second ```ID``` is empty.
+* _EEnumLiteral_: First ```ID``` is the name of the _EEnum_, second ```ID``` is the name of the _EEnumLiteral_.
 
 The selected _EPackage_ needs to be in one of the imported packages. If the _EPackage_ is specified, then the first ```ID``` must be the name of a classifier from the package, otherwise the first ```ID``` needs to be a classifier in any of the imported packages. The second ```ID``` needs to be a name of an _EReference_, _EAttribute_, _EEnumLiteral_ in the classifier specified by the first ```ID```
 
 Alternatively, one can refer to all of the elements in an _EPackage_:
 ```java
-<AllPackageElement>:= "package" <QualifiedName> ("excluding" '{' <MetamodelElement> (',' <MetamodelElement>)*'}')?;
+<AllPackageElement>:= "package" <QualifiedID> ("excluding" '{' <MetamodelElement> (',' <MetamodelElement>)*'}')?;
 ```
 With the ```excluding``` keyword, a list of metamodel elements can be excluded from a package element. Only elements that are in the _EPackage_ can be excluded referred in the ```excluding``` section.
 
@@ -140,6 +140,26 @@ In summary, a metamodel specification select a list of elements from the importe
 #### Constraints
 
 The list of relevant patterns also need can be selected.
+A single graph pattern is referred in the following way:
+```java
+<PatternElement>:= (<QualifiedID>'::')? <ID>;
+```
+The first optional ```QualifiedID``` refers to an imported VIATRA package, and ```ID``` is the name of a pattern in the selected package. If no package is specified, ```ID``` refers to a pattern available in any of the imported VIATRA packages..
+All patterns can be selected from a package, optionally by excluding some unwanted patterns with the following construct:
+```java
+<AllPatternElement>: 'package' <QualifiedID> ('excluding' '{' <PatternElement> (',' <PatternElement>)* '}')?
+```
+
+A constraint specification consists of a list of pattern and package references:
+```java
+<PatternSpecification>:= '{' <PatternEntry> (',' <PatternEntry>)* '}';
+<PatternEntry>:= <PatternElement> | <AllPatternElement>;
+```
+
+The analysis translates all patterns specified in a ```PatternSpecification```. If there are patterns that are not included into the specification, but referred by patterns that are (via ```find``` keyword), they are automatically included to the analysis.
+Patterns annoted with ```@Constraint``` interpreted as well-formedness constraints, and patterns with ```@QueryBasedFeature``` act as the definition for _EAttributes_ and _EReferences_ marked as '''defived'''.
+Patterns that are not included to the specification, but automatically added because of a reference, will not act as well-formedness constraints and derived features.
+
 
 #### Models and Partial Models
 
