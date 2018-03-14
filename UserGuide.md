@@ -141,6 +141,14 @@ In summary, a metamodel specification select a list of elements from the importe
 
 The list of relevant patterns also need can be selected.
 
+#### Models and Partial Models
+
+#### Scopes
+
+#### Solvers and Configuration
+
+#### Generation Task
+
 ## Graphical interface
 ## Command Line Interface
 ## Visualisation options
