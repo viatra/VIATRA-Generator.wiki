@@ -195,4 +195,68 @@ Finally, a scope specification consists of a list of scopes:
 
 ## Solvers and Configuration
 
+Currently, there are three underlying solvers:
+<Solver>:= "SMTSolver" | "AlloySolver" | "ViatraSolver";
+
+Additionally, there is a way to configure multiple parameters of the selected solver:
+* A maximal runtime limit can be defined in milliseconds:
+```java
+<RuntimeEntry>:= "runtime" "=" <INT>
+```
+* A maximal memory limit can be defined in megabytes:
+```java
+<MemoryEntry>:= "memory" "=" <INT>
+```
+* The log-level of the translation and solver logging level:
+```java
+<LogEntry>:= "log-level" "=" ("none" | "normal" | "full")
+```
+* Or any other parameter can be be forwarded to the solver by using custom key-value pairs:
+```java
+<CustomEntry>:= <STRING> "=" <STRING>
+```
+
+A solver is configured with the list of those entries:
+```java
+<ConfigSpecification>:= '{'(<ConfigEntry> ("," <ConfigEntry>)*)?'}'
+<ConfigEntry>: <DocumentationEntry> | <RuntimeEntry> | <MemoryEntry> | <CustomEntry>
+
 ## Generation Task
+
+Currently, model generation is the only command that are supported in VIATRA Solver:
+```java
+<Command>:= <GenerationTask>
+```
+
+A generation task defines a command to create a set of instance models. The command has several parameters:
+* ```metamodel``` *(Mandatory)*: Defines the target metamodel.
+* ```partial-model```*(Optional, default: no partial model)*: Defines an initial instance model.
+* ```constraints``` *(Optional, default: no constraints)*:  Defines the well-formedness constraints.
+* ```scope``` *(Optional, default: ```*```)*: Defines the size of the target model.
+* ```number``` *(Optional, default: 1)*: Defines the number of different models need to be generated.
+* ```runs``` *(Optional, default: 1)*: Defines the number of separete runs of the generation.
+* ```solver``` *(Mandatory)*: Defines the target solver.
+* ```config``` *(Optional, default: no limits, default config for the solver)*: Defines a configuration for the target solver.
+* ```debug``` *(Optional, default: no folder)*: Defines a folder where the solver can write additional information.
+* ```log```: *(Optional, default: no file)*: Defines a file where the solver can write log data.
+* ```statistics``` *(Optional, default: no file)*: Defines a file wher the solver can write statistics about the model generator.
+* ```output``` *(Optional, default: no folder)*: Defines a folder where the newly generated models are saved.
+
+A generation command is specified in the following format:
+```java
+<GenerationTask>:  'generate' '{'(
+	('metamodel' '=' <MetamodelSpecification>) |
+	('partial-model'  '=' <ModelSpecification>) |
+	('constraints'  '=' <ConstraintSpecification>) |
+	('scope' '=' <ScopeSpecification>) |
+	('number' '=' <INT>) |
+	('runs' '=' <INT>) |
+	('solver' '=' <Solver>) |
+	('config' '=' <ConfigSpecification>) |
+	('debug' '=' <FileSpecification>) |
+	('log' '=' <FileSpecification>) |
+	('statistics' '=' <FileSpecification>) |
+	('output' '=' <FileSpecification>) |
+)*'}'
+```
+
