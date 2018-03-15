@@ -152,6 +152,47 @@ Finally, a model specification consists of a list of file and folders
 
 ## Scopes
 
+Scope defines the required size of the models with respect to the number of objects and different attribute values.
+There are three kind of scopes in VIATRA Solver: 
+* first, a ```TypeScope``` specifies the number of instanceos of an _EClass_,
+* an ```ObjectScope``` specifies the number of all _EObjects_,
+* and finally,  ```IntegerTypeScope```, ```RealTypeScope``` and ```StringTypeScope``` specifies the range of different primitive values in the model.
+
+The range of elements is specified in multiple way:
+* An ```ExactNumber``` specifies the exact number of elements. Value ```*``` means undefined.
+```java
+<ExactNumber>:= <INT> | '*'
+```
+* An ```IntervallNumber``` specifies that the number of elements have to be in an interval defined in _min...max_ form. Again, ```*``` means undefined.
+```java
+<IntervallNumber>: <INT> '..' (<INT> | '*')
+```
+* Finally, one can explicitly define the range of possible values for attributes. Not all attribute have to be used in an instance model.
+```java
+<IntEnumberation>: '{' (<INT> (',' <INT>)*)?'}';
+<RealEnumeration>: '{' (<INT> (',' <INT>)*)?'}';
+<StringEnumeration>:  '{' (<STRING> (',' <STRING>)*)?'}';
+```
+The range can specify either the elements in the graph, or, if there is a partial snapshot, just the newly created elements:
+* ```Type = Range```: The range specifies the size of the complete model.
+* ```Type += Range```: The range specifies the size of the models without the partial model.
+
+Therefore, scopes are defined in the following way:
+
+```java
+<TypeScope>:= '#' '<' <MetamodelElement> '>' ('+=' | '=') ( <ExactNumber> |  <IntervallNumber>)
+<ObjectScope>:= # 'node' ('+=' | '=') ( <ExactNumber> |  <IntervallNumber>)
+<IntegerScope>:= '#' 'int'  ('+=' | '=') ( <ExactNumber> | <IntervallNumber> | <IntEnumberation>)
+<RealTypeScope>:= '#' 'real' ('+=' | '=') ( <ExactNumber> | <IntervallNumber> | <RealEnumberation>)
+<StringTypeScope>:= '#' 'string' ('+=' | '=') ( <ExactNumber> | <IntervallNumber> | <StringEnumberation>)
+```
+
+Finally, a scope specification consists of a list of scopes:
+```java
+<ScopeSpecification>=: '{' (<Scope> (',' <Scope>)*)? '}'
+<Scope>:= <TypeScope> | <ObjectScope> | <IntegerScope> | <RealScope> | <StringScope>
+```
+
 ## Solvers and Configuration
 
 ## Generation Task
