@@ -134,6 +134,22 @@ Patterns that are not included to the specification, but automatically added bec
 
 ## Models and Partial Models
 
+Optionally, existing instance models can be included into the model generation process as partial snapshots. A partial snapshot defines an initial model structure that have to be contained in all generated models.
+A single model referred as a file (and a file referred as a path):
+```java
+<ModelElement>:= <File>
+```
+Additionally, multiple files in a folder can be referred:
+```java
+FolderElement:= "folder" <File> ("excluding" "{" <ModelElement> ("," <ModelElement>)* "}")?
+```
+
+Finally, a model specification consists of a list of file and folders
+```java
+<ModelSpecification>:= '{' <ModelEntry> (',' <ModelEntry>)? '}';
+<ModelEntry>:= <ModelEntry> | <FolderEntry>;
+```
+
 ## Scopes
 
 ## Solvers and Configuration
