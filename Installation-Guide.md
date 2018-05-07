@@ -1,7 +1,9 @@
 # Installation Guide
 
 ## From source code
+
 **For developers**
+
 This guide gives a step-by-step instruction to setup a developement environment.
 * Install Eclipse, choose Eclipse Modeling Tools edition.
 * Set the character encoding to UTF8 (*Window > Preferences > Workspace > Text file encoding*).
