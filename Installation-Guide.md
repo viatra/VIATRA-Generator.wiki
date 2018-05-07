@@ -1,8 +1,6 @@
 # Installation Guide
 
-## From source code
-
-**For developers**
+## Compile from source code
 
 This guide gives a step-by-step instruction to setup a developement environment.
 * Install Eclipse, choose Eclipse Modeling Tools edition.
