@@ -8,7 +8,7 @@ This guide gives a step-by-step instruction to setup a developement environment.
 * Install the newest stable version of the following tools from the Neon Update Site:
   * Xtext Complete SDK
   * Xtend IDE
-* Install the latest version of the VIATRA plugins from the following update site: ```VIATRA - https://hudson.eclipse.org/viatra/job/viatra-master/lastSuccessfulBuild/artifact/releng/org.eclipse.viatra.update/target/repository/```
+* Install the latest version of the VIATRA plugins from the following update site: ```http://download.eclipse.org/viatra/updates/milestone```
 * Install those plugins:
   * VIATRA Query and Transformation SDK
   * VIATRA-DSE framework (Incubation) Developer Resources
