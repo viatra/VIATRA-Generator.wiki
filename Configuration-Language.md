@@ -128,7 +128,7 @@ A constraint specification consists of a list of pattern and package references:
 ```
 
 The analysis translates all patterns specified in a ```PatternSpecification```. If there are patterns that are not included into the specification, but referred by patterns that are (via ```find``` keyword), they are automatically included to the analysis.
-Patterns annotated with ```@Constraint``` are interpreted as ill-formedness constraints (i.e. they have to capture when the constraint is '''violated'''), and patterns with ```@QueryBasedFeature``` act as the definition for _EAttributes_ and _EReferences_ marked as '''derived'''.
+Patterns annotated with ```@Constraint``` are interpreted as ill-formedness constraints (i.e. they have to capture when the constraint is _violated_), and patterns with ```@QueryBasedFeature``` act as the definition for _EAttributes_ and _EReferences_ marked as '''derived'''.
 Patterns that are not included to the specification, but automatically added because of a reference, will not act as well-formedness constraints and derived features.
 
 
