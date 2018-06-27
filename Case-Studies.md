@@ -1,11 +1,12 @@
-Available metamodels:
+*Available metamodels:*
 
-* FAM: Functional architecture model for an avionics system
-* SC: Statechart modeling fragment extracted from Yakindu Statecharts
+* FAM: Functional architecture model for an avionics system. Features derived features (```+DF``` = version with derived features, ```-DF``` = version without derived features.
+* SC: Statechart modeling fragment extracted from Yakindu Statecharts. Features complex 
 * FS: File System model derived from Alloy tutorial
-* ECore: Ecore metamodels
+* Ecore: Ecore metamodel generation
 
-| Run mode | Application, development time |
-| -------- | ------------------------------ |
-| Run mode | Application, development time |
+| Name | Standalone (Runtime) | Application, Plugin project (Runtime) | Application, Installed metamodel (Host + Runtime) |
+| ---- | -------------------- | ------------------------------------- | ------------------------------------------------- |
+| FAM + DF | | |
+| FAM - DF | | |
 
