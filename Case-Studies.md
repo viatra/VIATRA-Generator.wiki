@@ -7,6 +7,6 @@
 
 | Name | Standalone (Runtime) | Application, Plugin project (Runtime) | Application, Installed metamodel (Host + Runtime) |
 | ---- | -------------------- | ------------------------------------- | ------------------------------------------------- |
-| FAM + DF | | |
-| FAM - DF | | |
+| FAM+DF | | |
+| FAM-DF | | |
 
