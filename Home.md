@@ -25,8 +25,7 @@ VIATRA Solver is a framework for automatically generating well-formed instance m
 	booktitle = {40th International Conference on Software Engineering (ICSE 2018)},
 	year = {2018},
 	month = {5},
-	publisher = {ACM},
-	organization = {ACM},
-	address = {Gothenburg, Sweden},
+	pages = {969--980},
+	publisher = {ACM}
 }
 ```
