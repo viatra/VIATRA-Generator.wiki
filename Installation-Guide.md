@@ -16,4 +16,7 @@ This guide gives a step-by-step instruction to setup a developement environment.
   * Install *graphviz-java Feature* and *graphviz-java Feature (Sources)* from repository https://kris7t.github.io/graphviz-java-p2/repository/
 * Clone the Git repository and import all project from *Application*, *Framework* and *Solvers*.
 * Currently the Alloy Analyser tool need to be added manually.  Download alloy4.2_2015-02-22.jar from http://alloy.mit.edu/alloy/downloads/alloy4.2_2015-02-22.jar and place it to the ```hu.bme.mit.inf.dlsreasoner.alloy.reasoner/lib/``` folder.
-* **Optionally,** install JVM monitor from the marketplace for profiling.
+## Optionally developer tools
+
+* Install JVM monitor from the marketplace for profiling.
+* Install Ecore Diagram Editor SDK.
