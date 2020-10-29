@@ -5,7 +5,7 @@
 This guide gives a step-by-step instruction to setup a developement environment.
 * Install Eclipse, choose Eclipse Modeling Tools edition.
 * Set the character encoding to UTF8 (*Window > Preferences > General > Workspace > Text file encoding*).
-* Install the newest stable version of the following tools from the Oxygen Update Site:
+* Install the newest stable version of the following tools from the 2020-09 Site:
   * Xtext Complete SDK
   * Xtend IDE (this should be included in the Complete SDK)
 * Install the latest version of the VIATRA plugins from the following update site: ```http://download.eclipse.org/viatra/updates/milestone```
