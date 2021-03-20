@@ -20,7 +20,7 @@ VIATRA Solver is a framework for automatically generating well-formed instance m
 ## Reference:
 ```bib
 @inproceedings {ViatraSolver,
-	author = {Oszk{\'a}r Semer{\'a}th and Andr{\'a}s Szabolcs Nagy and D{\'a}niel Varr{\'o}}
+	author = {Oszk{\'a}r Semer{\'a}th and Andr{\'a}s Szabolcs Nagy and D{\'a}niel Varr{\'o}},
 	title = {A Graph Solver for the Automated Generation of Consistent Domain-Specific Models},
 	booktitle = {40th International Conference on Software Engineering (ICSE 2018)},
 	year = {2018},
