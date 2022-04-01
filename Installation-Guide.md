@@ -17,7 +17,7 @@ This guide gives a step-by-step instruction to setup a developement environment.
 * Clone the Git repository and import all project from *Application*, *Framework* and *Solvers*.
 * Currently the Alloy Analyser tool need to be added manually.  Download "alloy4.2_2015-02-22.jar" from https://alloytools.org/download/alloy4.2_2015-02-22.jar and place it to the ```hu.bme.mit.inf.dlsreasoner.alloy.reasoner/lib/``` folder.
 * Similarly, Z3 solver needs to be added manually. Download Z3 from https://github.com/Z3Prover/z3 and copy "com.microsoft.z3.jar" to the root of ```com.microsoft.z3/```.
-* If developing on Linux, install CBC (https://github.com/coin-or/Cbc)
+* If developing on Linux, install CBC (https://github.com/coin-or/Cbc). Otherwise, only scope reasoning is available (use ```"scopePropagator" = "typeHierarchy" in the config block```).
 * Finally, when running the generator, make sure to set the path to Z3 and CBC solvers.
 ```LD_LIBRARY_PATH=<Z3-path>/bin:<CBC-path>/lib```
 
